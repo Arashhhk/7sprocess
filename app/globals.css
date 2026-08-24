@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* جلوگیری از اسکرول در کل صفحه و ست کردن ارتفاع روی ویوپورت */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  /* هیچ اسکرولی در هیچ بعدی نداشته باشیم */
+  /* overflow: hidden;  */
+}
+
+/* باکس سایزینگ استاندارد برای کنترل بهتر در ریسپانسیو */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+/* ===== From App.css ===== */
+
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fonts now served from /public/fonts (copy your .ttf files there) */
+@font-face {
+  font-family: "h1";
+  src: url("/fonts/h1.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "nice";
+  src: url("/fonts/2.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+h1 {
+  font-family: "h1", sans-serif;
+}
+.tit {
+  font-family: "h1", sans-serif;
+}
+
+#ni {
+  font-family: "nice", sans-serif;
+}
+#seven {
+  font-family: "nice", sans-serif;
+}
+.ni {
+  font-family: "nice", sans-serif;
+}
+/* استایل دکمه‌ها با فونت h1 */
+button {
+  font-family: "h1", sans-serif;
+}
+
+/* تایپوگرافی ریسپانسیو بدون تغییر جایگاه */
+#text h1 {
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 1.1;
+}
+
+#text p {
+  font-size: clamp(0.95rem, 3vw, 1.35rem);
+  line-height: 1.4;
+}
+
+.btn-responsive {
+  font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+  height: clamp(2.4rem, 7vw, 3.2rem);
+  padding: 0.4rem 1.2rem;
+}
+
+/* بهینه‌سازی برای موبایل */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  #ni {
+    font-size: 0.8rem;
+  }
+
+  button {
+    font-size: 0.8rem;
+  }
+}
+
+/* بهینه‌سازی برای تبلت */
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  #ni {
+    font-size: 0.95rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+  }
+}
+
+/* بهینه‌سازی برای دسکتاپ */
+@media (min-width: 1025px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  #ni {
+    font-size: 1rem;
+  }
+
+  button {
+    font-size: 1rem;
+  }
+}
+
+/* بهینه‌سازی بر اساس ارتفاع صفحه – برای موبایل‌های با قد خیلی کم */
+@media (max-height: 700px) {
+  header {
+    padding-top: 0.2rem !important;
+    padding-bottom: 0.2rem !important;
+  }
+
+  footer {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  #text h1 {
+    font-size: clamp(1.6rem, 4.2vw, 2.2rem);
+  }
+
+  #text p {
+    font-size: clamp(0.75rem, 2.4vw, 0.95rem);
+  }
+
+  .btn-responsive {
+    font-size: clamp(0.75rem, 2.2vw, 0.9rem);
+    height: clamp(2rem, 6vw, 2.6rem);
+    padding: 0.3rem 1rem;
+  }
+}
+
+/* ===== Club feature — additive animations & utilities ===== */
+
+@keyframes toast-enter-kf {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toast-enter-kf 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-kf {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 179, 138, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(212, 179, 138, 0);
+  }
+}
+.pulse-glow {
+  animation: pulse-glow-kf 2s ease-in-out infinite;
+}
+
+@keyframes typing-dot-kf {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.typing-dot {
+  animation: typing-dot-kf 1.2s ease-in-out infinite;
+}
+
+@keyframes spin-slow-kf {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow-kf 0.9s linear infinite;
+}
+
+/* Pull-to-refresh spinner container transition */
+.ptr-indicator {
+  transition: height 0.2s ease, opacity 0.2s ease;
+}
+
+/* Chat message bubble entrance */
+@keyframes bubble-in-kf {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.bubble-in {
+  animation: bubble-in-kf 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide scrollbars on horizontally-scrolling filter chip rows (already used
+   by menu.js's category row via `scrollbar-hide`; kept identical here). */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---- Order Screen: standard thermal receipt print layout ----
+   The receipt template is rendered off-screen at all times and only made
+   visible by the print stylesheet, so a real store receipt printer (via
+   the browser's native print dialog, targeting whatever printer is set as
+   default on that machine) gets a clean, narrow, monospace-friendly
+   58/80mm layout with nothing else from the app on the page. */
+.receipt-print-only {
+  display: none;
+}
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt-print-only,
+  .receipt-print-only * {
+    visibility: visible;
+  }
+  .receipt-print-only {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80mm;
+    padding: 2mm;
+    font-family: "Courier New", monospace;
+    color: #000;
+    background: #fff;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
